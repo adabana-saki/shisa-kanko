@@ -57,4 +57,4 @@ Keep the round small. Three to seven lines covers most tasks. One line is fine f
 
 Skip the round entirely when you changed nothing and claimed nothing: answering a question, explaining code, planning.
 
-Match the user's language for the point and evidence columns. `ヨシ!` stays as it is in every language. That is the call.
+Match the user's language for the point and evidence columns, and `not checked` may be said in their language too (`未確認` in Japanese). `ヨシ!` stays as it is in every language. That is the call.

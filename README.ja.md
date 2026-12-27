@@ -70,7 +70,7 @@ cp -r shisa-kanko/skills/shisa-kanko ~/.claude/skills/
 
 ## フック
 
-[`hooks/stop.mjs`](hooks/stop.mjs) は80行ほどです。エージェントがターンを終えようとしたとき：
+[`hooks/stop.mjs`](hooks/stop.mjs) は100行足らずです。エージェントがターンを終えようとしたとき：
 
 1. 最後の発言に指差喚呼があれば、そのまま終了。
 2. このターンでファイルを編集していたら（`Edit` / `Write` / `NotebookEdit`）、書式を添えて差し戻す。

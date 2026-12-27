@@ -72,7 +72,7 @@ The full text is in [`skills/shisa-kanko/SKILL.md`](skills/shisa-kanko/SKILL.md)
 
 ## The hook
 
-[`hooks/stop.mjs`](hooks/stop.mjs) is about 80 lines. When the agent tries to end its turn:
+[`hooks/stop.mjs`](hooks/stop.mjs) is under 100 lines. When the agent tries to end its turn:
 
 1. If the final message already has a round, let it stop.
 2. If the agent edited a file in this turn (`Edit`, `Write`, `NotebookEdit`), send it back with the format.
