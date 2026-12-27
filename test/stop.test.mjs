@@ -78,7 +78,7 @@ test('the plugin files are consistent', () => {
   const plugin = JSON.parse(readFileSync(join(root, '.claude-plugin/plugin.json'), 'utf8'));
   const market = JSON.parse(readFileSync(join(root, '.claude-plugin/marketplace.json'), 'utf8'));
   const hooks = JSON.parse(readFileSync(join(root, 'hooks/hooks.json'), 'utf8'));
-  const skill = readFileSync(join(root, 'skills/shisa-kanko/SKILL.md'), 'utf8');
+  const skill = readFileSync(join(root, 'skills/shisa-kanko/SKILL.md'), 'utf8').replace(/\r\n/g, '\n');
   assert.equal(market.plugins[0].name, plugin.name);
   assert.ok(skill.startsWith('---\nname: shisa-kanko\n'));
   const fm = skill.split('---')[1];
