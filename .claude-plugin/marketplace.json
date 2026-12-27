@@ -1,6 +1,10 @@
 {
   "name": "shisa-kanko",
-  "owner": { "name": "adabana-saki", "url": "https://github.com/adabana-saki" },
+  "description": "Pointing and calling for coding agents: point at the evidence, call it out, then say done.",
+  "owner": {
+    "name": "adabana-saki",
+    "url": "https://github.com/adabana-saki"
+  },
   "plugins": [
     {
       "name": "shisa-kanko",
