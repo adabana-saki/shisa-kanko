@@ -76,8 +76,9 @@ The full text is in [`skills/shisa-kanko/SKILL.md`](skills/shisa-kanko/SKILL.md)
 
 1. If the final message already has a round, let it stop.
 2. If the agent edited a file in this turn (`Edit`, `Write`, `NotebookEdit`), send it back with the format.
-3. If the transcript cannot be read, fall back to looking for a completion claim ("done", "fixed", "tests pass", 「修正しました」).
-4. Otherwise let it stop. Questions and explanations are never touched.
+3. If it only ran shell commands and reports the work as finished ("created", "fixed", 「作成しました」), send it back too. A shell that was only used to look around is left alone.
+4. If the transcript cannot be read, fall back to looking for a completion claim ("done", "fixed", "tests pass", 「修正しました」).
+5. Otherwise let it stop. Questions and explanations are never touched.
 
 It sends the agent back at most once per stop, and on any unexpected input it exits quietly. It reads the transcript file Claude Code already keeps on your disk and writes nothing.
 

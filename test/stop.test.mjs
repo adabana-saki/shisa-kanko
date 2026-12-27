@@ -15,6 +15,7 @@ const turn = (...rows) => rows.join('\n') + '\n';
 
 const EDITED = turn(row('user', 'fix the bug'), row('assistant', [use('Edit')]), row('user', result), row('assistant', [{ type: 'text', text: 'Fixed.' }]));
 const READ_ONLY = turn(row('user', 'what does this do'), row('assistant', [use('Read')]), row('user', result), row('assistant', [{ type: 'text', text: 'It parses.' }]));
+const SHELL = (last) => turn(row('user', 'make the file'), row('assistant', [use('Bash')]), row('user', result), row('assistant', [{ type: 'text', text: last }]));
 const OLD_EDIT = turn(row('user', 'fix it'), row('assistant', [use('Write')]), row('user', result), row('assistant', [{ type: 'text', text: 'ヨシ!' }]), row('user', 'thanks, what is a monad'), row('assistant', [{ type: 'text', text: 'A monoid…' }]));
 
 test('a round is recognised by its calls', () => {
@@ -27,12 +28,13 @@ test('a round is recognised by its calls', () => {
 });
 
 test('completion claims in English and Japanese', () => {
-  for (const s of ['Done!', 'The bug is fixed.', 'All tests pass.', 'It works now.', 'This should work.', 'Ready to merge.', '修正しました。', '実装が完了しました']) assert.ok(claimsDone(s), s);
-  for (const s of ['Here is how the parser works.', 'Which file do you mean?', '', 'I have not run it yet.']) assert.ok(!claimsDone(s), s);
+  for (const s of ['Done!', 'The bug is fixed.', 'All tests pass.', 'It works now.', 'This should work.', 'Ready to merge.', '修正しました。', '実装が完了しました', 'hook-test.txt を作成しました。', "I've added the flag.", 'Created the file.', 'Removed the old build.']) assert.ok(claimsDone(s), s);
+  for (const s of ['Here is how the parser works.', 'Which file do you mean?', '', 'I have not run it yet.', 'This repo was created in 2019 and updated last week.', 'The parser is installed globally.', '設定済みのプロジェクトは3つあります。']) assert.ok(!claimsDone(s), s);
 });
 
 test('edits are found only in the current turn', () => {
-  assert.equal(editedThisTurn(EDITED), true);
+  assert.equal(editedThisTurn(EDITED), 'edit');
+  assert.equal(editedThisTurn(SHELL('x')), 'shell');
   assert.equal(editedThisTurn(READ_ONLY), false);
   assert.equal(editedThisTurn(OLD_EDIT), false);
   assert.equal(editedThisTurn(''), null);
@@ -46,6 +48,10 @@ test('decisions', () => {
   assert.equal(decide({ last_assistant_message: '👉 tests  ran  ヨシ!\n1 ヨシ · 0 not checked' }, EDITED).block, false);
   assert.equal(decide({ last_assistant_message: 'Fixed.', stop_hook_active: true }, EDITED).block, false);
   assert.equal(decide({ last_assistant_message: 'It parses.' }, READ_ONLY).block, false);
+  const made = 'C:\\Projects\\_archive\\hook-test.txt を作成しました。中身は「a」の1文字だけです。';
+  assert.equal(decide({ last_assistant_message: made }, SHELL(made)).block, true, 'file made through the shell, reported as done');
+  assert.equal(decide({ last_assistant_message: 'There are 23 READMEs. Which one?' }, SHELL('q')).block, false, 'shell used only to look');
+  assert.equal(decide({ last_assistant_message: 'Created the file.' }, SHELL('c')).block, true);
   assert.equal(decide({ last_assistant_message: 'All done.' }, READ_ONLY).block, false, 'no edits, transcript readable: leave chat alone');
   assert.equal(decide({ last_assistant_message: 'All done, tests pass.' }, null).block, true, 'no transcript: fall back to the claim');
   assert.equal(decide({ last_assistant_message: 'Which file?' }, null).block, false);

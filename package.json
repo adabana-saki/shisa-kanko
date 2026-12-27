@@ -1,6 +1,6 @@
 {
   "name": "shisa-kanko",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "type": "module",
   "description": "Pointing and calling for coding agents: point at the evidence, call it out, then say done.",
