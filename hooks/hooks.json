@@ -1,0 +1,17 @@
+{
+  "description": "Stops the agent from ending a turn in which it edited files without a pointing-and-calling round.",
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node",
+            "args": ["${CLAUDE_PLUGIN_ROOT}/hooks/stop.mjs"],
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

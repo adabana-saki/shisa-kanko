@@ -1,0 +1,11 @@
+{
+  "name": "shisa-kanko",
+  "owner": { "name": "adabana-saki", "url": "https://github.com/adabana-saki" },
+  "plugins": [
+    {
+      "name": "shisa-kanko",
+      "source": "./",
+      "description": "Your agent points at the evidence and calls it out before it says done."
+    }
+  ]
+}

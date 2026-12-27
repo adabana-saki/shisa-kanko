@@ -1,0 +1,10 @@
+{
+  "name": "shisa-kanko",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Pointing and calling for coding agents: point at the evidence, call it out, then say done.",
+  "license": "MIT",
+  "scripts": { "test": "node --test" },
+  "engines": { "node": ">=18" }
+}

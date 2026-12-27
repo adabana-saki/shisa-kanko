@@ -1,0 +1,11 @@
+{
+  "name": "shisa-kanko",
+  "displayName": "Shisa Kanko (pointing and calling)",
+  "version": "1.0.0",
+  "description": "Your agent points at the evidence and calls it out before it says done. Anything it did not check is called out as not checked.",
+  "author": { "name": "adabana-saki", "url": "https://github.com/adabana-saki" },
+  "homepage": "https://github.com/adabana-saki/shisa-kanko",
+  "repository": "https://github.com/adabana-saki/shisa-kanko",
+  "license": "MIT",
+  "keywords": ["verification", "skills", "hooks", "testing", "quality"]
+}
