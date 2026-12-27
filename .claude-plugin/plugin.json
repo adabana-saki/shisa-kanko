@@ -1,7 +1,7 @@
 {
   "name": "shisa-kanko",
   "displayName": "Shisa Kanko (pointing and calling)",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Your agent points at the evidence and calls it out before it says done. Anything it did not check is called out as not checked.",
   "author": { "name": "adabana-saki", "url": "https://github.com/adabana-saki" },
   "homepage": "https://github.com/adabana-saki/shisa-kanko",

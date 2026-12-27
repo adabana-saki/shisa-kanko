@@ -28,7 +28,7 @@ When you are about to report that work is finished, first write a call-out round
 Each line has three parts:
 
 1. **Point**: name the thing (`tests`, `build`, `the page`, `the fix itself`).
-2. **Evidence**: the exact command or action you ran in this session and what came back, short. A count, an exit code, a status, a line you read.
+2. **Evidence**: the exact command or action you ran in this session and what came back, short. A count, an exit code, a status, a line you read. Name the command itself, not a description of it: `ls _archive → 5 files`, not "confirmed the files are there".
 3. **Call**: `ヨシ!` or `not checked`. Nothing in between.
 
 End with the tally line: `N ヨシ · M not checked`.
@@ -43,6 +43,7 @@ Then write your normal summary. It must agree with the round.
 - **A failing check is called as it is.** `👉 tests  npm test → 2 failed  ダメ` and say what failed. Never round a failure up to ヨシ.
 - **Could not check is a valid call.** No network, no credentials, no browser, no device: say `not checked` and say why in the evidence column. That is a correct round. A round with zero `not checked` lines that hides one is the only wrong round.
 - **Point at what the user asked for, first.** If they asked you to fix a bug, the first line is whether you saw the bug stop happening, not whether the linter is quiet.
+- **Not done is not the same as not checked.** The round is about work you did. A step you have not carried out yet (waiting for approval, out of scope, deferred) does not get a line: say it in the summary as not done. `not checked` means "I did this and did not verify it".
 - **Cheap checks get done, not listed.** If something is `not checked` and you could check it in one command right now, run the command and upgrade the line. Leave `not checked` only for things you really cannot or should not run.
 
 ## Words the round replaces
